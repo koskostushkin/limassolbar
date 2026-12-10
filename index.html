@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бары Лимассола</title>
-<meta name="claude:search" content="Путеводитель по барам Лимассола на русском для телефона. Карточки баров с адресом, типом, часами работы, рейтингом и ссылкой на карту. Фильтры по типу, поиск и отметка «открыто сейчас». Ночная тема с морем и старым городом и интерактивной 3D-сценой с бокалами, бутылкой и льдом, которую можно вращать. Похоже на гид по городу или барную карту.">
+<meta name="claude:search" content="Путеводитель по барам Лимассола на русском для телефона. Карточки баров с адресом, типом, часами работы, рейтингом и ссылкой на карту. Фильтры по типу, поиск и отметка «открыто сейчас». Ночная тема с морем и старым городом и интерактивной 3D-сценой с бокалами, бутылкой и льдом, которую можно вращать. У каждого бара своя страница с часами на шкале, избранным, паспортом посещённых баров, похожими барами и мини-игрой «налей до черты». Похоже на гид по городу или барную карту.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,64 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wra
 .note{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--mute);font-size:14px}
 .note h3{font-size:16px;color:var(--ink);margin-bottom:8px}
 .note ul{padding-left:18px;margin:6px 0}
+
+body.det .hero,body.det .bar,body.det #home{display:none}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.pass b{font-family:Unbounded,sans-serif;font-weight:600;font-size:15px}
+.meter{grid-column:1/-1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.nm{text-decoration:none}.nm:hover{text-decoration:underline}
+.fav{flex:none;width:44px;height:44px;margin:-10px -8px -10px 0;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:50%;display:grid;place-items:center}
+.fav[aria-pressed=true]{color:#e0457b}
+.fav svg{width:24px;height:24px}
+.fav[aria-pressed=true] svg path{fill:currentColor}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.row2 .go,.row2 .btn{margin:0}
+.stampm{font-size:12px;font-weight:600;color:var(--wine);border:2px solid currentColor;border-radius:6px;padding:0 6px;transform:rotate(-6deg);display:inline-block}
+:root[data-theme=dark] .stampm{color:#f39ab8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stampm{color:#f39ab8}}
+.det .top-band{background:#1c0c16;color:#f3e9dc;padding:18px max(5vw,16px) 26px}
+.det .wrap{max-width:900px;margin:0 auto}
+.back{color:#d9c6cf;text-decoration:none;display:inline-flex;min-height:44px;align-items:center;font-weight:500}
+.det h1{font-size:clamp(32px,7vw,52px);font-weight:800;margin:6px 0 10px}
+.det .lead{color:#d9c6cf;margin:10px 0 0;max-width:40em}
+.det .tags .tag{color:#d9c6cf;border-color:#4a2a3c}
+.live{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.live .big{font-family:Unbounded,sans-serif;font-size:clamp(22px,5vw,30px);font-weight:600}
+.live .big.o{color:#5fe0a4}.live .big.x{color:#f0a0a0}
+.det .body{padding:20px max(5vw,16px) 40px}
+.det section{margin-top:26px}
+.det h2{font-size:22px;font-weight:600;margin-bottom:10px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+@media(max-width:600px){.acts{grid-template-columns:1fr 1fr}.acts .go{grid-column:1/-1}}
+.tl{display:grid;gap:6px}
+.tl .r{display:grid;grid-template-columns:2.4em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:14px}
+.tl .r.now{font-weight:600}
+.tl .tr{position:relative;height:16px;border-radius:99px;background:var(--line)}
+.tl .tr i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--acc)}
+.tl .r.now .tr{outline:2px solid var(--wine);outline-offset:2px}
+.tl .ax{display:flex;justify-content:space-between;margin-left:calc(2.4em + 8px);margin-right:calc(7.5em + 8px);font-size:12px;color:var(--mute)}
+.tl .nowl{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--wine)}
+.tl .t{white-space:nowrap;text-align:right;color:var(--mute)}
+.game{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+@media(max-width:600px){.game{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.game svg{width:100%;max-width:220px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.game .res{font-family:Unbounded,sans-serif;font-size:20px;font-weight:600;min-height:1.3em;margin:0}
+.game p{margin:6px 0}
+.hold{width:100%;max-width:300px;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.sim{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.sim a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none}
+.sim a b{display:block;font-family:Unbounded,sans-serif;font-weight:600}
+.sim a span{font-size:14px;color:var(--mute)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+.pn .btn{justify-content:flex-start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;text-align:left;line-height:24px}
+.pn .btn:last-child{text-align:right}
+.stamp{position:fixed;left:50%;top:40%;z-index:20;pointer-events:none;font-family:Unbounded,sans-serif;font-weight:800;font-size:28px;color:#e0457b;border:5px solid currentColor;border-radius:14px;padding:8px 18px;background:rgba(255,250,243,.9);transform:translate(-50%,-50%) rotate(-12deg)}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:st 1.2s ease forwards}@keyframes st{0%{transform:translate(-50%,-50%) rotate(-12deg) scale(2.6);opacity:0}25%{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.det .body{animation:up .45s ease both}}
 .stage{position:relative}
 #gl3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
 #gl3d.on{opacity:1}#gl3d:active{cursor:grabbing}
@@ -123,7 +181,9 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wra
   </div>
 </nav>
 
-<main class="main">
+<section class="det" id="detail" hidden aria-live="polite"></section>
+<main class="main" id="home">
+  <div class="pass" id="pass"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="list"></div>
   <p class="empty" id="empty" hidden>Ничего не нашлось. Измените фильтр или поиск.</p>
@@ -164,7 +224,7 @@ const B=[
 {n:"Electus Bar",t:["wine","cocktail","beer","food","day"],d:"Бар-ресторан у моря в Гермасойе: итальянские вина, коктейли, разливное пиво, суши-бар, кальян. С утра кофе, ночью стрит-фуд.",a:"Georgiou A 76, Kleopatra Court",ar:"Гермасойя, у отеля Royal Apollonia",q:"Electus Bar Dine In Georgiou A 76 Limassol"},
 {n:"Last Word",t:["cocktail","late"],p:"недорого",d:"Коктейльный бар для поздней ночи: работает до 4–5 утра. Лучше бронировать.",a:"Ifigeneias 6",ar:"Старый город",h:[null,"20:00-04:00","20:00-04:00","20:00-04:00","20:00-05:00","20:00-05:00",null]}
 ];
-const T={all:"Все",open:"Открыто сейчас",cocktail:"Коктейли",wine:"Вино",beer:"Пиво и паб",music:"Музыка и DJ",garden:"Сад и двор",roof:"Крыша",sea:"У моря",day:"Днём",late:"Поздно ночью",food:"Есть еда"};
+const T={all:"Все",fav:"Избранное",open:"Открыто сейчас",cocktail:"Коктейли",wine:"Вино",beer:"Пиво и паб",music:"Музыка и DJ",garden:"Сад и двор",roof:"Крыша",sea:"У моря",day:"Днём",late:"Поздно ночью",food:"Есть еда"};
 const DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mins=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
@@ -183,6 +243,14 @@ function status(b,now){
 }
 const hhmm=m=>{m%=1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const nice=v=>v?v.replace(/-/g,"–"):"выходной";
+const KEY="lb-v1";let ST={fav:[],been:[],best:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");ST={fav:o.fav||[],been:o.been||[],best:o.best||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const slug=n=>n.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+B.forEach(b=>b.id=slug(b.n));
+const tog=(arr,id)=>{const i=arr.indexOf(id);if(i<0)arr.push(id);else arr.splice(i,1);save();return i<0};
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.9 4.5c2.1 0 3.5 1.2 5.1 3 1.6-1.8 3-3 5.1-3 3.6 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const mapU=b=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.q||(b.n+", "+b.a+", Limassol, Cyprus"));
 let tag="all";
 try{tag=localStorage.getItem("lb-tag")||"all"}catch(e){}
 if(!T[tag])tag="all";
@@ -192,23 +260,28 @@ function draw(){
   const now=cyNow(),s=q.value.trim().toLowerCase();
   const rows=B.map(b=>({b,st:status(b,now)})).filter(({b,st})=>{
     if(tag==="open"&&!st.o)return false;
-    if(tag!=="all"&&tag!=="open"&&!b.t.includes(tag))return false;
+    if(tag==="fav"&&!ST.fav.includes(b.id))return false;
+    if(!["all","open","fav"].includes(tag)&&!b.t.includes(tag))return false;
     if(s&&!(b.n+" "+b.a+" "+b.ar+" "+b.d+" "+b.t.map(x=>T[x]).join(" ")).toLowerCase().includes(s))return false;
     return true;
   }).sort((x,y)=>(y.st.o-x.st.o)||((y.b.r||0)-(x.b.r||0)));
   document.getElementById("count").textContent=`Показано: ${rows.length} из ${B.length}. Сейчас на Кипре ${DN[now.d]}, ${hhmm(now.m)}.`;
   document.getElementById("empty").hidden=rows.length>0;
+  document.getElementById("empty").textContent=tag==="fav"?"Пока пусто. Нажмите на сердце у бара, чтобы добавить его сюда.":"Ничего не нашлось. Измените фильтр или поиск.";
+  const nb=ST.been.filter(id=>B.some(b=>b.id===id)).length;
+  document.getElementById("pass").innerHTML=`<div><b>Паспорт баров: ${nb} из ${B.length}</b><br><span class="count" style="margin:0">${nb===0?"Откройте бар и отметьте «Я здесь был».":nb===B.length?"Вы прошли все бары Лимассола!":"Ещё "+(B.length-nb)+" до полного паспорта."}</span></div><button class="btn" id="rnd">Случайный бар</button><div class="meter"><i style="width:${nb/B.length*100}%"></i></div>`;
   list.innerHTML=rows.map(({b,st})=>{
-    const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.q||(b.n+", "+b.a+", Limassol, Cyprus"));
+    const map=mapU(b);
     const today=b.h?b.h[now.d]:null;
     return `<article class="c">
-      <div class="top"><h2>${esc(b.n)}</h2>${b.r?`<span class="rt">★ ${b.r.toFixed(1)} <small>(${b.c})</small></span>`:""}</div>
+      <div class="top"><h2><a class="nm" href="#bar-${b.id}">${esc(b.n)}</a></h2><span class="rt">${b.r?`★ ${b.r.toFixed(1)} <small>(${b.c})</small>`:""}</span><button class="fav" data-f="${b.id}" aria-pressed="${ST.fav.includes(b.id)}" aria-label="В избранное: ${esc(b.n)}">${heart}</button></div>
+      ${ST.been.includes(b.id)?`<div><span class="stampm">Был здесь</span></div>`:""}
       <div class="tags">${b.t.map(x=>`<span class="tag">${T[x]}</span>`).join("")}${b.p?`<span class="tag">${esc(b.p)}</span>`:""}</div>
       <p class="desc">${esc(b.d)}</p>
       <p class="meta"><span><b>${esc(b.a)}</b> · ${esc(b.ar)}</span>
       <span>${st.u?`Часы не опубликованы, уточните по карте`:`${st.o?`<span class="st o">Открыто</span> до ${hhmm(st.until)}`:`<span class="st x">Закрыто</span>`} · сегодня: ${nice(today)}`}</span></p>
       ${b.h?`<details class="hrs"><summary>Часы на неделю</summary><table>${b.h.map((v,i)=>`<tr class="${i===now.d?"now":""}"><td>${DN[i]}</td><td>${nice(v)}</td></tr>`).join("")}</table></details>`:""}
-      <a class="go" href="${map}" target="_blank" rel="noopener">Открыть на карте</a>
+      <div class="row2"><a class="btn" href="#bar-${b.id}">Подробнее</a><a class="go" href="${map}" target="_blank" rel="noopener">На карте</a></div>
     </article>`}).join("");
 }
 chips.addEventListener("click",e=>{const k=e.target.closest(".chip")?.dataset.k;if(!k)return;tag=k;try{localStorage.setItem("lb-tag",k)}catch(e){}drawChips();draw()});
@@ -223,8 +296,110 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM){
 }
 chips.addEventListener("click",e=>{if(RM)return;const b=e.target.closest(".chip");if(!b)return;const r=b.getBoundingClientRect();for(let i=0;i<8;i++){const d=document.createElement("span");d.className="pop";d.style.left=r.left+r.width/2-5+"px";d.style.top=r.top+r.height/2-5+"px";const a=Math.PI*2*i/8;d.style.setProperty("--dx",Math.cos(a)*34+"px");d.style.setProperty("--dy",Math.sin(a)*24-10+"px");document.body.appendChild(d);setTimeout(()=>d.remove(),750)}});
 chips.addEventListener("click",()=>setTimeout(drawAll,0));
-drawChips();drawAll();
-setInterval(draw,60000);
+
+const home=document.getElementById("home"),det=document.getElementById("detail");
+document.getElementById("pass").addEventListener("click",e=>{if(e.target.id==="rnd"){const b=B[Math.floor(Math.random()*B.length)];location.hash="bar-"+b.id}});
+list.addEventListener("click",e=>{const f=e.target.closest(".fav");if(!f)return;const on=tog(ST.fav,f.dataset.f);f.setAttribute("aria-pressed",on);burst(f);if(tag==="fav")drawAll()});
+function burst(el){if(RM)return;const r=el.getBoundingClientRect();for(let i=0;i<10;i++){const d=document.createElement("span");d.className="pop";d.style.background="#e0457b";d.style.left=r.left+r.width/2-5+"px";d.style.top=r.top+r.height/2-5+"px";const a=Math.PI*2*i/10;d.style.setProperty("--dx",Math.cos(a)*40+"px");d.style.setProperty("--dy",Math.sin(a)*40+"px");document.body.appendChild(d);setTimeout(()=>d.remove(),750)}}
+function dur(m){const h=Math.floor(m/60),mm=m%60;return(h?h+" ч ":"")+mm+" мин"}
+function nextOpen(b,now){if(!b.h)return null;for(let k=0;k<8;k++){const d=(now.d+k)%7;for(const[s]of ranges(b.h[d])){if(k>0||s>now.m)return{d,k,s}}}return null}
+function liveHTML(b){const now=cyNow(),st=status(b,now);
+  if(st.u)return`<span class="big">Часы не опубликованы</span><span>уточните по карте</span>`;
+  if(st.o){const left=(st.until>=1440&&now.m<st.until-1440&&!ranges(b.h[now.d]).some(([s,e])=>now.m>=s&&now.m<e))?st.until-1440-now.m:st.until-now.m;return`<span class="big o">Открыто</span><span>закроется через ${dur(left)}, в ${hhmm(st.until)}</span>`}
+  const n=nextOpen(b,now);if(!n)return`<span class="big x">Закрыто</span>`;
+  const when=n.k===0?"сегодня":n.k===1?"завтра":DN[n.d];
+  const inM=n.k*1440+n.s-now.m;
+  return`<span class="big x">Закрыто</span><span>откроется ${when} в ${hhmm(n.s)}${inM<720?", через "+dur(inM):""}</span>`}
+function timeline(b){const now=cyNow(),S0=600,SP=1200,x=m=>Math.max(0,Math.min(100,(m-S0)/SP*100));
+  const nowX=x(now.m<S0?now.m+1440:now.m);
+  return`<div class="tl">${b.h.map((v,i)=>`<div class="r${i===now.d?" now":""}"><span>${DN[i]}</span><div class="tr">${ranges(v).map(([s,e])=>`<i style="left:${x(s)}%;width:${x(e)-x(s)}%"></i>`).join("")}${i===now.d?`<span class="nowl" style="left:${nowX}%"></span>`:""}</div><span class="t">${nice(v)}</span></div>`).join("")}
+  <div class="ax"><span>10:00</span><span>16:00</span><span>22:00</span><span>04:00</span></div></div>`}
+function similar(b){return B.filter(x=>x!==b).map(x=>({x,k:x.t.filter(t=>b.t.includes(t)).length+(x.ar===b.ar?1:0)})).sort((p,q)=>q.k-p.k||(q.x.r||0)-(p.x.r||0)).slice(0,3).map(o=>o.x)}
+const liq=b=>b.t.includes("wine")&&!b.t.includes("cocktail")?"#8a1c40":b.t.includes("beer")&&!b.t.includes("cocktail")?"#e0a22c":"#f2902f";
+let game=null,liveT=null;
+function showDetail(id){
+  const i=B.findIndex(b=>b.id===id);if(i<0){location.hash="";return}
+  const b=B[i],pv=B[(i+B.length-1)%B.length],nx=B[(i+1)%B.length];
+  document.body.classList.add("det");det.hidden=false;document.title=b.n+" · Бары Лимассола";
+  const been=ST.been.includes(b.id),fav=ST.fav.includes(b.id),best=ST.best[b.id];
+  det.innerHTML=`<div class="top-band"><div class="wrap">
+    <a class="back" href="#">← Все бары</a>
+    <h1>${esc(b.n)}</h1>
+    <div class="tags">${b.t.map(x=>`<span class="tag">${T[x]}</span>`).join("")}${b.p?`<span class="tag">${esc(b.p)}</span>`:""}${b.r?`<span class="tag">★ ${b.r.toFixed(1)} · ${b.c} отзывов Google</span>`:""}</div>
+    <p class="lead">${esc(b.d)}</p>
+    <div class="live" id="live">${liveHTML(b)}</div>
+  </div></div>
+  <div class="body"><div class="wrap">
+    <p class="meta" style="font-size:16px"><span><b>${esc(b.a)}</b> · ${esc(b.ar)}</span></p>
+    <div class="acts">
+      <a class="go" href="${mapU(b)}" target="_blank" rel="noopener">Открыть на карте</a>
+      <button class="btn${fav?" on":""}" id="dfav" aria-pressed="${fav}">${fav?"В избранном":"В избранное"}</button>
+      <button class="btn${been?" on":""}" id="dbeen" aria-pressed="${been}">${been?"Был здесь ✓":"Я здесь был"}</button>
+    </div>
+    ${b.h?`<section><h2>Часы работы</h2>${timeline(b)}</section>`:""}
+    <section><h2>Игра: налей до черты</h2>
+      <div class="game">
+        <svg id="gsv" viewBox="0 0 200 240" role="img" aria-label="Бокал. Держите, чтобы налить.">
+          <defs><clipPath id="gc"><path d="M46 30 H154 L140 222 H60 Z"/></clipPath></defs>
+          <g clip-path="url(#gc)"><rect x="0" y="0" width="200" height="240" fill="var(--line)" opacity=".35"/>
+            <rect id="lq" x="0" y="222" width="200" height="0" fill="${liq(b)}"/>
+            <g id="bub" fill="#fff" opacity=".6"></g></g>
+          <line id="tg" x1="40" x2="160" y1="100" y2="100" stroke="var(--wine)" stroke-width="3" stroke-dasharray="8 5"/>
+          <path d="M46 30 H154 L140 222 H60 Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M56 40 L68 210" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        </svg>
+        <div>
+          <p class="res" id="gres">Держите и отпустите на черте</p>
+          <p id="gtxt">Нажмите и держите кнопку или бокал. Отпустите, когда напиток дойдёт до пунктира.</p>
+          <p id="gbest" class="count">${best!=null?"Ваш рекорд здесь: "+best+" из 100":"Рекорда пока нет"}</p>
+          <button class="btn hold" id="ghold">Держите, чтобы налить</button>
+        </div>
+      </div></section>
+    <section><h2>Похожие бары</h2><div class="sim">${similar(b).map(x=>`<a href="#bar-${x.id}"><b>${esc(x.n)}</b><span>${x.t.slice(0,3).map(t=>T[t]).join(" · ")}${x.r?" · ★ "+x.r.toFixed(1):""}</span></a>`).join("")}</div></section>
+    <nav class="pn" aria-label="Другие бары"><a class="btn" href="#bar-${pv.id}">← ${esc(pv.n)}</a><a class="btn" href="#bar-${nx.id}">${esc(nx.n)} →</a></nav>
+    <p class="count" style="margin-top:18px">Проведите пальцем влево или вправо, чтобы перейти к другому бару.</p>
+  </div></div>`;
+  scrollTo(0,0);
+  document.getElementById("dfav").onclick=e=>{const on=tog(ST.fav,b.id);const t=e.currentTarget;t.classList.toggle("on",on);t.setAttribute("aria-pressed",on);t.textContent=on?"В избранном":"В избранное";burst(t)};
+  document.getElementById("dbeen").onclick=e=>{const on=tog(ST.been,b.id);const t=e.currentTarget;t.classList.toggle("on",on);t.setAttribute("aria-pressed",on);t.textContent=on?"Был здесь ✓":"Я здесь был";
+    if(on){const s=document.createElement("div");s.className="stamp";s.textContent=ST.been.length+" / "+B.length;document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}};
+  clearInterval(liveT);liveT=setInterval(()=>{const l=document.getElementById("live");if(l)l.innerHTML=liveHTML(b)},30000);
+  setupGame(b);
+  det._sw={pv:pv.id,nx:nx.id};
+}
+function setupGame(b){
+  const lq=document.getElementById("lq"),tg=document.getElementById("tg"),res=document.getElementById("gres"),txt=document.getElementById("gtxt"),bestEl=document.getElementById("gbest"),hold=document.getElementById("ghold"),bub=document.getElementById("bub"),sv=document.getElementById("gsv");
+  const TOP=30,BOT=222,HH=BOT-TOP;let lv=0,target=0,pour=false,done=false,raf=0,t0=0;
+  function reset(){lv=0;done=false;target=.45+Math.random()*.4;tg.setAttribute("y1",BOT-target*HH);tg.setAttribute("y2",BOT-target*HH);paint();hold.textContent="Держите, чтобы налить";res.textContent="Держите и отпустите на черте"}
+  function paint(){const y=BOT-Math.min(lv,1.08)*HH;lq.setAttribute("y",y);lq.setAttribute("height",BOT-y+4)}
+  function tick(t){if(!pour)return;const dt=Math.min(50,t-(t0||t));t0=t;lv+=dt/2200;paint();
+    if(!RM&&Math.random()<.3){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",70+Math.random()*60);c.setAttribute("cy",BOT-4);c.setAttribute("r",2+Math.random()*3);bub.appendChild(c);const st=performance.now(),y0=BOT-4,yT=BOT-lv*HH;(function up(n){const k=(n-st)/700;if(k>=1){c.remove();return}c.setAttribute("cy",y0+(yT-y0)*k);requestAnimationFrame(up)})(st)}
+    if(lv>=1.08){stop();return}raf=requestAnimationFrame(tick)}
+  function start(e){if(e)e.preventDefault();if(done)reset();if(pour)return;pour=true;t0=0;hold.textContent="Наливаю…";raf=requestAnimationFrame(tick)}
+  function stop(){if(!pour)return;pour=false;cancelAnimationFrame(raf);done=true;
+    const diff=Math.abs(lv-target),score=lv>1?0:Math.max(0,Math.round(100-diff*500));
+    res.textContent=lv>1?"Перелили!":score>=95?"Идеально! Чин-чин!":score>=80?"Отлично! "+score+" из 100":score>=50?"Неплохо: "+score+" из 100":"Мимо: "+score+" из 100";
+    txt.textContent=score>=95?"Бармен вами гордится.":"Нажмите ещё раз, чтобы попробовать снова. Черта каждый раз новая.";
+    if(score>(ST.best[b.id]||0)){ST.best[b.id]=score;save();bestEl.textContent="Новый рекорд здесь: "+score+" из 100"}
+    hold.textContent="Ещё раз";if(score>=95)burst(hold)}
+  for(const el of [hold,sv]){el.addEventListener("pointerdown",start);}
+  addEventListener("pointerup",stop);addEventListener("pointercancel",stop);
+  hold.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){start(e)}});
+  hold.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")stop()});
+  hold.addEventListener("contextmenu",e=>e.preventDefault());sv.addEventListener("contextmenu",e=>e.preventDefault());
+  game={stop};reset();
+}
+let sx=null,sy=0;
+det.addEventListener("touchstart",e=>{if(e.target.closest(".game"))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+det.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5&&det._sw)location.hash="bar-"+(dx<0?det._sw.nx:det._sw.pv)});
+addEventListener("keydown",e=>{if(det.hidden||!det._sw||e.target.closest("input,button"))return;if(e.key==="ArrowRight")location.hash="bar-"+det._sw.nx;if(e.key==="ArrowLeft")location.hash="bar-"+det._sw.pv});
+let homeY=0;
+function route(){const h=location.hash.slice(1);
+  if(h.startsWith("bar-")){if(det.hidden)homeY=scrollY;if(game)game.stop();showDetail(h.slice(4))}
+  else{if(game)game.stop();clearInterval(liveT);det.hidden=true;det.innerHTML="";det._sw=null;document.body.classList.remove("det");document.title="Бары Лимассола";drawAll();requestAnimationFrame(()=>scrollTo(0,homeY));window.dispatchEvent(new Event("resize"))}}
+addEventListener("hashchange",route);
+drawChips();route();
+setInterval(()=>{if(det.hidden)draw()},60000);
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
