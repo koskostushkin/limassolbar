@@ -66,7 +66,7 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wra
 <header class="hero">
   <div class="in">
     <h1>Бары Лимассола</h1>
-    <p>17 баров в старом городе, у порта и у моря. Адрес, часы, карта. Данные проверены 10 декабря 2026.</p>
+    <p>18 баров в старом городе, у порта и у моря. Адрес, часы, карта. Данные проверены 10 декабря 2026.</p>
   </div>
   <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -123,7 +123,7 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wra
     <ul>
       <li><a href="https://wanderlog.com/list/geoCategory/249472">Wanderlog: 50 лучших баров Лимассола</a> (обновлено июль 2026; часы и рейтинги из Google)</li>
       <li><a href="https://allaboutlimassol.com/en/bars-in-limassol-city-for-all-tastes-and-times-of-the-day">All About Limassol: бары города</a></li>
-      <li><a href="https://www.exodos.com.cy/en-gb/food-drinks-music/drinks/bars/limassol/2639/?lang=en-gb">Exodos: Library Bar</a>, <a href="https://cyprus-mail.com/2024/02/14/restaurant-review-sherlocks-home-bar-limassol">Cyprus Mail: Sherlock's Home</a>, <a href="https://tableagent.com/limassol/last-word-bar/">TableAgent: Last Word</a></li>
+      <li><a href="https://www.exodos.com.cy/en-gb/food-drinks-music/drinks/bars/limassol/2639/?lang=en-gb">Exodos: Library Bar</a>, <a href="https://cyprus-mail.com/2024/02/14/restaurant-review-sherlocks-home-bar-limassol">Cyprus Mail: Sherlock's Home</a>, <a href="https://tableagent.com/limassol/last-word-bar/">TableAgent: Last Word</a>, <a href="https://www.cyprusalive.com/town/electus-bar-dine-in">Cyprus Alive: Electus Bar</a></li>
     </ul>
   </section>
 </main>
@@ -148,6 +148,7 @@ const B=[
 {n:"Le Bordeaux Wine Bar",t:["wine","food","day"],d:"Французское бистро в старом кипрском доме. Больше 300 вин. Тапас-меню с 17:00 до 19:00. Закрывается рано.",a:"Arch. Makariou III 153",ar:"Макариу",r:4.8,c:259,h:[null,"11:30-22:30","11:30-22:30","11:30-22:30","11:30-22:30","11:30-22:30",null]},
 {n:"Bar Du Soleil",t:["cocktail","day","music","sea"],p:"дороже среднего",d:"Бар у Старого порта на весь день: бранч, коктейли, закуски, вечером диджеи. Вечером лучше бронировать.",a:"Old Port",ar:"Старый порт",q:"Bar Du Soleil Old Port Limassol",r:4.3,c:1630,h:["10:00-01:00","10:00-01:00","10:00-01:00","10:00-01:00","10:00-02:00","10:00-02:00","10:00-01:00"]},
 {n:"Salut",t:["cocktail","food","day"],p:"недорого",d:"Кафе-бар на площади Сарипол. Днём бранч, вечером коктейли. Ливанская кухня.",a:"Saripolou 71-73",ar:"Площадь Сарипол",r:4.6,c:340,h:["10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-01:00","18:00-01:00","18:00-00:00"]},
+{n:"Electus Bar",t:["wine","cocktail","beer","food","day"],d:"Бар-ресторан у моря в Гермасойе: итальянские вина, коктейли, разливное пиво, суши-бар, кальян. С утра кофе, ночью стрит-фуд.",a:"Georgiou A 76, Kleopatra Court",ar:"Гермасойя, у отеля Royal Apollonia",q:"Electus Bar Dine In Georgiou A 76 Limassol"},
 {n:"Last Word",t:["cocktail","late"],p:"недорого",d:"Коктейльный бар для поздней ночи: работает до 4–5 утра. Лучше бронировать.",a:"Ifigeneias 6",ar:"Старый город",h:[null,"20:00-04:00","20:00-04:00","20:00-04:00","20:00-05:00","20:00-05:00",null]}
 ];
 const T={all:"Все",open:"Открыто сейчас",cocktail:"Коктейли",wine:"Вино",beer:"Пиво и паб",music:"Музыка и DJ",garden:"Сад и двор",roof:"Крыша",sea:"У моря",day:"Днём",late:"Поздно ночью",food:"Есть еда"};
@@ -161,6 +162,7 @@ function cyNow(){
   return{d:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g("weekday")),m:Number(g("hour"))*60+Number(g("minute"))};
 }
 function status(b,now){
+  if(!b.h)return{o:false,u:true};
   for(const[s,e]of ranges(b.h[now.d]))if(now.m>=s&&now.m<e)return{o:true,until:e};
   const pd=(now.d+6)%7;
   for(const[s,e]of ranges(b.h[pd]))if(e>1440&&now.m<e-1440)return{o:true,until:e};
@@ -185,14 +187,14 @@ function draw(){
   document.getElementById("empty").hidden=rows.length>0;
   list.innerHTML=rows.map(({b,st})=>{
     const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.q||(b.n+", "+b.a+", Limassol, Cyprus"));
-    const today=b.h[now.d];
+    const today=b.h?b.h[now.d]:null;
     return `<article class="c">
       <div class="top"><h2>${esc(b.n)}</h2>${b.r?`<span class="rt">★ ${b.r.toFixed(1)} <small>(${b.c})</small></span>`:""}</div>
       <div class="tags">${b.t.map(x=>`<span class="tag">${T[x]}</span>`).join("")}${b.p?`<span class="tag">${esc(b.p)}</span>`:""}</div>
       <p class="desc">${esc(b.d)}</p>
       <p class="meta"><span><b>${esc(b.a)}</b> · ${esc(b.ar)}</span>
-      <span>${st.o?`<span class="st o">Открыто</span> до ${hhmm(st.until)}`:`<span class="st x">Закрыто</span>`} · сегодня: ${nice(today)}</span></p>
-      <details class="hrs"><summary>Часы на неделю</summary><table>${b.h.map((v,i)=>`<tr class="${i===now.d?"now":""}"><td>${DN[i]}</td><td>${nice(v)}</td></tr>`).join("")}</table></details>
+      <span>${st.u?`Часы не опубликованы, уточните по карте`:`${st.o?`<span class="st o">Открыто</span> до ${hhmm(st.until)}`:`<span class="st x">Закрыто</span>`} · сегодня: ${nice(today)}`}</span></p>
+      ${b.h?`<details class="hrs"><summary>Часы на неделю</summary><table>${b.h.map((v,i)=>`<tr class="${i===now.d?"now":""}"><td>${DN[i]}</td><td>${nice(v)}</td></tr>`).join("")}</table></details>`:""}
       <a class="go" href="${map}" target="_blank" rel="noopener">Открыть на карте</a>
     </article>`}).join("");
 }
