@@ -98,7 +98,8 @@ body.det .hero,body.det .bar,body.det #home{display:none}
 .tl .tr{position:relative;height:16px;border-radius:99px;background:var(--line)}
 .tl .tr i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--acc)}
 .tl .r.now .tr{outline:2px solid var(--wine);outline-offset:2px}
-.tl .ax{display:flex;justify-content:space-between;margin-left:calc(2.4em + 8px);margin-right:calc(7.5em + 8px);font-size:12px;color:var(--mute)}
+.tl .ax{position:relative;height:1.4em;margin-left:calc(2.4em + 8px);margin-right:calc(7.5em + 8px);font-size:12px;color:var(--mute)}
+.tl .ax span{position:absolute;transform:translateX(-50%)}.tl .ax span:first-child{transform:none}
 .tl .nowl{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--wine)}
 .tl .t{white-space:nowrap;text-align:right;color:var(--mute)}
 .game{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -313,7 +314,7 @@ function liveHTML(b){const now=cyNow(),st=status(b,now);
 function timeline(b){const now=cyNow(),S0=600,SP=1200,x=m=>Math.max(0,Math.min(100,(m-S0)/SP*100));
   const nowX=x(now.m<S0?now.m+1440:now.m);
   return`<div class="tl">${b.h.map((v,i)=>`<div class="r${i===now.d?" now":""}"><span>${DN[i]}</span><div class="tr">${ranges(v).map(([s,e])=>`<i style="left:${x(s)}%;width:${x(e)-x(s)}%"></i>`).join("")}${i===now.d?`<span class="nowl" style="left:${nowX}%"></span>`:""}</div><span class="t">${nice(v)}</span></div>`).join("")}
-  <div class="ax"><span>10:00</span><span>16:00</span><span>22:00</span><span>04:00</span></div></div>`}
+  <div class="ax"><span style="left:0">10:00</span><span style="left:30%">16:00</span><span style="left:60%">22:00</span><span style="left:90%">04:00</span></div></div>`}
 function similar(b){return B.filter(x=>x!==b).map(x=>({x,k:x.t.filter(t=>b.t.includes(t)).length+(x.ar===b.ar?1:0)})).sort((p,q)=>q.k-p.k||(q.x.r||0)-(p.x.r||0)).slice(0,3).map(o=>o.x)}
 const liq=b=>b.t.includes("wine")&&!b.t.includes("cocktail")?"#8a1c40":b.t.includes("beer")&&!b.t.includes("cocktail")?"#e0a22c":"#f2902f";
 let game=null,liveT=null;
