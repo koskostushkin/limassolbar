@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бары Лимассола</title>
+<meta name="claude:search" content="Путеводитель по барам Лимассола на русском для телефона. Карточки баров с адресом, типом, часами работы, рейтингом и ссылкой на карту. Фильтры по типу, поиск и отметка «открыто сейчас». Ночная тема с морем и старым городом, как гид по городу или барная карта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly night-out guide, short and clear, like a local friend's list.
+IDEA: a bar coaster / night map of Limassol: old town, castle, sea, a glass in front.
+PICTURE: layered SVG night scene of the seafront with castle, palms, port crane, moon and a big cocktail glass.
+COLOUR and TYPE: deep wine night ground, limestone text, sea turquoise accent; Unbounded titles, Golos Text body.
+LAYOUT: hero scene, then sticky filters, then one column of bar cards (two or three on wide screens), sources at the end.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ebdf,#1c0c16);--ink:light-dark(#2a0f1f,#f3e9dc);--mute:light-dark(#6d4c5c,#c2a9b5);
+--card:light-dark(#fffaf3,#2a1422);--line:light-dark(#e2d2c2,#432537);--acc:light-dark(#0f8c82,#34d1c2);--accInk:light-dark(#fff,#0f1a1a);
+--wine:#5a1736;--open:light-dark(#0d7a52,#5fe0a4);--closed:light-dark(#9a3b3b,#e98a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.hero{background:#1c0c16;color:#f3e9dc;position:relative;overflow:hidden}
+.hero .in{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 0;display:grid;gap:8px}
+.hero h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+.hero p{margin:0;max-width:34em;color:#d9c6cf}
+.scene{display:block;width:100%;height:clamp(210px,34vw,360px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:grid;gap:10px}
+.search{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.search:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;font:inherit;font-size:15px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:600}
+.main{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 40px}
+.count{color:var(--mute);font-size:14px;margin:0 0 12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.c h2{font-size:20px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rt{flex:none;font-weight:600;white-space:nowrap}
+.rt small{font-weight:400;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.desc{margin:0}
+.meta{margin:0;font-size:15px;color:var(--mute);display:grid;gap:2px}
+.meta b{color:var(--ink);font-weight:500}
+.st{font-weight:600}.st.o{color:var(--open)}.st.x{color:var(--closed)}
+.hrs summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:32px}
+.hrs table{border-collapse:collapse;font-size:15px;margin-top:4px}
+.hrs td{padding:2px 14px 2px 0;white-space:nowrap}
+.hrs tr.now td{font-weight:600;color:var(--ink)}
+.go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;background:var(--acc);color:var(--accInk);text-decoration:none;font-weight:600}
+.empty{padding:30px 0;color:var(--mute)}
+.note{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--mute);font-size:14px}
+.note h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+.note ul{padding-left:18px;margin:6px 0}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 3s ease-in-out infinite alternate}.tw:nth-child(2n){animation-delay:1.3s}@keyframes tw{to{opacity:.25}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <h1>Бары Лимассола</h1>
+    <p>17 баров в старом городе, у порта и у моря. Адрес, часы, карта. Данные проверены 10 декабря 2026.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0c16"/><stop offset="1" stop-color="#4a1832"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16444a"/><stop offset="1" stop-color="#0a1e24"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c64f"/><stop offset="1" stop-color="#e46a2e"/></linearGradient>
+      <radialGradient id="moon"><stop offset=".6" stop-color="#fbeedc"/><stop offset="1" stop-color="#fbeedc" stop-opacity="0"/></radialGradient>
+      <g id="palm"><path d="M0 0 C4 -40 2 -80 8 -120" stroke="#12060d" stroke-width="7" fill="none"/><path d="M8 -120 c-30 -10 -50 5 -62 20 c20 -16 42 -16 62 -20 c-14 -26 -34 -32 -52 -30 c22 6 40 18 52 30 c10 -28 30 -36 50 -34 c-22 8 -38 20 -50 34 c30 -6 50 8 58 24 c-18 -14 -38 -20 -58 -24z" fill="#12060d"/></g>
+    </defs>
+    <rect width="1200" height="360" fill="url(#sky)"/>
+    <circle cx="960" cy="80" r="70" fill="url(#moon)" opacity=".35"/><circle cx="960" cy="80" r="34" fill="#fbeedc"/>
+    <g fill="#fbeedc"><circle class="tw" cx="120" cy="50" r="2"/><circle class="tw" cx="300" cy="30" r="1.6"/><circle class="tw" cx="520" cy="70" r="2"/><circle class="tw" cx="700" cy="40" r="1.5"/><circle class="tw" cx="820" cy="110" r="1.6"/><circle class="tw" cx="1120" cy="60" r="2"/><circle class="tw" cx="410" cy="120" r="1.4"/></g>
+    <!-- city -->
+    <path d="M0 250 V200 h60 v-30 h40 v20 h50 v-45 h30 v45 h60 v-25 h70 v40 h40 v-60 h20 v-14 h20 v14 h16 v60 h60 v-30 h80 v30 h40 v-20 h90 v35 h60 v-50 h50 v50 h70 v-30 h60 v40 h60 v-24 h80 v34 h55 V250z" fill="#2c0f20"/>
+    <g fill="#f6c64f" opacity=".85"><rect x="72" y="214" width="8" height="10"/><rect x="170" y="190" width="8" height="10"/><rect x="250" y="212" width="8" height="10"/><rect x="420" y="214" width="8" height="10"/><rect x="560" y="220" width="8" height="10"/><rect x="700" y="214" width="8" height="10"/><rect x="900" y="222" width="8" height="10"/><rect x="1080" y="226" width="8" height="10"/></g>
+    <!-- castle -->
+    <g fill="#3a1429"><rect x="610" y="170" width="150" height="80"/><rect x="600" y="160" width="20" height="18"/><rect x="636" y="160" width="20" height="18"/><rect x="672" y="160" width="20" height="18"/><rect x="708" y="160" width="20" height="18"/><rect x="744" y="160" width="20" height="18"/></g>
+    <path d="M672 250 v-34 a14 14 0 0 1 28 0 v34z" fill="#1c0c16"/>
+    <!-- crane -->
+    <g stroke="#3a1429" stroke-width="6" fill="none"><path d="M1010 250 V150 l90 0 M1010 160 l-40 0 M1010 150 l20 -24 l70 24"/><path d="M1090 150 v40" stroke-width="2"/></g>
+    <use href="#palm" x="120" y="258"/><use href="#palm" x="190" y="262" transform="scale(1)"/><use href="#palm" x="860" y="258"/>
+    <rect y="250" width="1200" height="110" fill="url(#sea)"/>
+    <g stroke="#fbeedc" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M930 268 h60 M915 286 h90 M940 304 h40 M925 322 h70"/></g>
+    <g fill="#f6c64f" opacity=".4"><rect x="70" y="262" width="8" height="2"/><rect x="246" y="266" width="8" height="2"/><rect x="556" y="270" width="8" height="2"/><rect x="696" y="266" width="8" height="2"/></g>
+    <!-- glass -->
+    <g transform="translate(380 140)">
+      <ellipse cx="60" cy="214" rx="56" ry="8" fill="#000" opacity=".35"/>
+      <path d="M0 0 h120 l-52 70 v120 h32 v8 h-80 v-8 h32 v-120z" fill="#fbeedc" opacity=".16"/>
+      <path d="M14 18 h92 l-46 62z" fill="url(#gl)"/>
+      <path d="M0 0 h120 l-52 70 v120 h32 v8 h-80 v-8 h32 v-120z" fill="none" stroke="#fbeedc" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="108" cy="2" r="16" fill="#7dc95e"/><circle cx="108" cy="2" r="11" fill="none" stroke="#c9ef9e" stroke-width="2"/>
+      <path d="M40 -40 L74 40" stroke="#34d1c2" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </svg>
+</header>
+
+<nav class="bar" aria-label="Фильтры">
+  <div class="in">
+    <input id="q" class="search" type="search" placeholder="Поиск: название, улица, музыка…" aria-label="Поиск">
+    <div class="chips" id="chips"></div>
+  </div>
+</nav>
+
+<main class="main">
+  <p class="count" id="count"></p>
+  <div class="grid" id="list"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашлось. Измените фильтр или поиск.</p>
+
+  <section class="note">
+    <h3>Важно</h3>
+    <p>Часы и цены меняются. Перед выходом проверьте место по ссылке на карту. Статус «открыто сейчас» считается по времени Кипра. Рейтинг — оценка Google и число отзывов.</p>
+    <p>Цены по городу: коктейль в баре в центре около €12, пиво 0,5 л в простом пабе около €4 (<a href="https://expatistan.com/price/cocktail/limassol">Expatistan</a>). Метка «недорого» или «дороже среднего» — по отзывам гостей.</p>
+    <h3>Источники</h3>
+    <ul>
+      <li><a href="https://wanderlog.com/list/geoCategory/249472">Wanderlog: 50 лучших баров Лимассола</a> (обновлено июль 2026; часы и рейтинги из Google)</li>
+      <li><a href="https://allaboutlimassol.com/en/bars-in-limassol-city-for-all-tastes-and-times-of-the-day">All About Limassol: бары города</a></li>
+      <li><a href="https://www.exodos.com.cy/en-gb/food-drinks-music/drinks/bars/limassol/2639/?lang=en-gb">Exodos: Library Bar</a>, <a href="https://cyprus-mail.com/2024/02/14/restaurant-review-sherlocks-home-bar-limassol">Cyprus Mail: Sherlock's Home</a>, <a href="https://tableagent.com/limassol/last-word-bar/">TableAgent: Last Word</a></li>
+    </ul>
+  </section>
+</main>
+
+<script>
+{
+// h: часы по дням, Пн..Вс. null = выходной. Время закрытия после полуночи пишется как 01:00.
+const B=[
+{n:"Poe Bar",t:["cocktail","music","food"],d:"Бар в честь Эдгара По: барокко, антиквариат, авторские коктейли, бургеры, вечера живой музыки.",a:"Nikola Xiouta 4",ar:"Старый город",r:4.8,c:600,h:[null,"17:00-00:00","17:00-00:00","17:00-00:00","17:00-01:00","17:00-01:00","16:00-00:00"]},
+{n:"Gin Garden",t:["cocktail","garden"],d:"Коктейльный бар в старом доме с садом. Больше 35 видов джина. Через улицу от Library Bar.",a:"Ifigeneias 23",ar:"Старый город",r:4.6,c:403,h:["18:00-01:00","18:00-01:00","18:00-01:00","18:00-01:00","18:00-01:30","18:00-01:30","18:00-01:00"]},
+{n:"Library Bar",t:["cocktail","food","garden"],d:"Тёмный бар в стиле лофт. Сильная коктейльная карта, бургеры, пицца, тихий сад.",a:"Themidos 1",ar:"Центр",r:4.5,c:244,h:["17:00-01:00","17:00-01:00","17:00-01:00","17:00-01:00","17:00-02:00","17:00-02:00","17:00-01:00"]},
+{n:"Madame",t:["cocktail","food"],d:"Авторские коктейли и закуски. Столы выходят на площадь Героев и к театру Риальто.",a:"Andrea Drousioti 24",ar:"Площадь Героев",r:4.5,c:197,h:[null,null,"17:30-01:00","17:30-01:00","17:30-02:00","17:30-02:00","17:30-01:00"]},
+{n:"Dusty Munky",t:["music","garden"],d:"Бар в скрытом дворе среди деревьев. Диджеи: house, электроника. Работает только в выходные.",a:"Andrea Drousioti 23A",ar:"Площадь Героев",r:4.5,c:185,h:[null,null,null,null,"20:00-02:00","20:00-02:30",null]},
+{n:"Tapper Bar",t:["beer","cocktail","music"],d:"Старый дом в два этажа, внутри и снаружи. Крафтовое пиво, свои коктейли, диджеи и тематические вечеринки.",a:"Eleftherias 62",ar:"Центр",r:4.6,c:248,h:[null,"18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:00"]},
+{n:"Sousami",t:["music","garden"],p:"недорого",d:"Маленький бар для тех, кто не любит большие клубы. House, techno, new disco. Хороший двор сзади.",a:"Kitiou Kyprianou 8",ar:"Старый город",r:4.5,c:222,h:[null,"18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:40","18:00-02:00"]},
+{n:"Vinylio Wine Etc",t:["wine","music","food"],d:"Винная таверна в старом переулке. Около 85 вин. Джаз по пятницам и субботам.",a:"Ankara 33",ar:"Старый город",r:4.4,c:136,h:[null,"19:00-01:00","19:00-01:00","19:00-01:00","19:00-01:00","19:00-00:00","18:30-23:00"]},
+{n:"Bar Louise",t:["cocktail","wine","garden"],d:"Бар с садом. Коктейли, вино, кальян, пицца из дровяной печи. В выходные много людей с 21:00.",a:"Ankara 45",ar:"Старый город",r:4.0,c:214,h:[null,null,"19:00-01:00","19:00-01:00","19:00-02:00","19:00-02:00","19:00-01:00"]},
+{n:"Lab Bar & Restaurant",t:["wine","cocktail","food","garden"],d:"Бар-ресторан от шефа Михаэля Георгиу. Средиземноморская кухня, вино, коктейли, внутренний двор.",a:"Anexartisias 33",ar:"Центр",r:4.4,c:376,h:[null,null,"18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:00","18:00-02:00"]},
+{n:"Sherlock's Home",t:["beer","food","day","garden"],p:"недорого",d:"Как английский паб: тёмное дерево, кирпич, двор. Бургеры, гриль, бранч. Открыт с утра.",a:"Anexartisias 57C",ar:"Центр",r:4.5,c:620,h:["11:30-23:30","11:30-23:30","11:30-23:30","11:30-23:30","11:30-01:00","11:30-01:00","11:30-23:30"]},
+{n:"Coa Rooftop Bar",t:["roof","cocktail","food"],p:"дороже среднего",d:"Бар на крыше над Limassol Agora. Вид на центр. Коктейли, пиво, еда, бранч в выходные.",a:"Genethliou Mitella 42",ar:"Центр",r:4.3,c:111,h:[null,"18:00-01:00","18:00-01:00","18:00-01:00","18:00-01:00","18:00-01:00","18:00-01:00"]},
+{n:"SOBER Rock Bar",t:["music","beer"],p:"недорого",d:"Только рок и метал. Фото музыкантов на стенах, дружная публика. В субботу людно.",a:"Agiou Andreou 2",ar:"Старый город",r:4.9,c:91,h:[null,null,"20:00-02:00","20:00-02:00","20:00-02:00","20:00-02:00","20:00-01:00"]},
+{n:"Le Bordeaux Wine Bar",t:["wine","food","day"],d:"Французское бистро в старом кипрском доме. Больше 300 вин. Тапас-меню с 17:00 до 19:00. Закрывается рано.",a:"Arch. Makariou III 153",ar:"Макариу",r:4.8,c:259,h:[null,"11:30-22:30","11:30-22:30","11:30-22:30","11:30-22:30","11:30-22:30",null]},
+{n:"Bar Du Soleil",t:["cocktail","day","music","sea"],p:"дороже среднего",d:"Бар у Старого порта на весь день: бранч, коктейли, закуски, вечером диджеи. Вечером лучше бронировать.",a:"Old Port",ar:"Старый порт",q:"Bar Du Soleil Old Port Limassol",r:4.3,c:1630,h:["10:00-01:00","10:00-01:00","10:00-01:00","10:00-01:00","10:00-02:00","10:00-02:00","10:00-01:00"]},
+{n:"Salut",t:["cocktail","food","day"],p:"недорого",d:"Кафе-бар на площади Сарипол. Днём бранч, вечером коктейли. Ливанская кухня.",a:"Saripolou 71-73",ar:"Площадь Сарипол",r:4.6,c:340,h:["10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-00:00","10:30-15:00, 18:00-01:00","18:00-01:00","18:00-00:00"]},
+{n:"Last Word",t:["cocktail","late"],p:"недорого",d:"Коктейльный бар для поздней ночи: работает до 4–5 утра. Лучше бронировать.",a:"Ifigeneias 6",ar:"Старый город",h:[null,"20:00-04:00","20:00-04:00","20:00-04:00","20:00-05:00","20:00-05:00",null]}
+];
+const T={all:"Все",open:"Открыто сейчас",cocktail:"Коктейли",wine:"Вино",beer:"Пиво и паб",music:"Музыка и DJ",garden:"Сад и двор",roof:"Крыша",sea:"У моря",day:"Днём",late:"Поздно ночью",food:"Есть еда"};
+const DN=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mins=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+const ranges=v=>v?v.split(", ").map(r=>{const[o,c]=r.split("-");let s=mins(o),e=mins(c);if(e<=s)e+=1440;return[s,e]}):[];
+function cyNow(){
+  const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Nicosia",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g=k=>f.find(p=>p.type===k).value;
+  return{d:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g("weekday")),m:Number(g("hour"))*60+Number(g("minute"))};
+}
+function status(b,now){
+  for(const[s,e]of ranges(b.h[now.d]))if(now.m>=s&&now.m<e)return{o:true,until:e};
+  const pd=(now.d+6)%7;
+  for(const[s,e]of ranges(b.h[pd]))if(e>1440&&now.m<e-1440)return{o:true,until:e};
+  return{o:false};
+}
+const hhmm=m=>{m%=1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const nice=v=>v?v.replace(/-/g,"–"):"выходной";
+let tag="all";
+try{tag=localStorage.getItem("lb-tag")||"all"}catch(e){}
+if(!T[tag])tag="all";
+const chips=document.getElementById("chips"),list=document.getElementById("list"),q=document.getElementById("q");
+function drawChips(){chips.innerHTML=Object.keys(T).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===tag}">${T[k]}</button>`).join("")}
+function draw(){
+  const now=cyNow(),s=q.value.trim().toLowerCase();
+  const rows=B.map(b=>({b,st:status(b,now)})).filter(({b,st})=>{
+    if(tag==="open"&&!st.o)return false;
+    if(tag!=="all"&&tag!=="open"&&!b.t.includes(tag))return false;
+    if(s&&!(b.n+" "+b.a+" "+b.ar+" "+b.d+" "+b.t.map(x=>T[x]).join(" ")).toLowerCase().includes(s))return false;
+    return true;
+  }).sort((x,y)=>(y.st.o-x.st.o)||((y.b.r||0)-(x.b.r||0)));
+  document.getElementById("count").textContent=`Показано: ${rows.length} из ${B.length}. Сейчас на Кипре ${DN[now.d]}, ${hhmm(now.m)}.`;
+  document.getElementById("empty").hidden=rows.length>0;
+  list.innerHTML=rows.map(({b,st})=>{
+    const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(b.q||(b.n+", "+b.a+", Limassol, Cyprus"));
+    const today=b.h[now.d];
+    return `<article class="c">
+      <div class="top"><h2>${esc(b.n)}</h2>${b.r?`<span class="rt">★ ${b.r.toFixed(1)} <small>(${b.c})</small></span>`:""}</div>
+      <div class="tags">${b.t.map(x=>`<span class="tag">${T[x]}</span>`).join("")}${b.p?`<span class="tag">${esc(b.p)}</span>`:""}</div>
+      <p class="desc">${esc(b.d)}</p>
+      <p class="meta"><span><b>${esc(b.a)}</b> · ${esc(b.ar)}</span>
+      <span>${st.o?`<span class="st o">Открыто</span> до ${hhmm(st.until)}`:`<span class="st x">Закрыто</span>`} · сегодня: ${nice(today)}</span></p>
+      <details class="hrs"><summary>Часы на неделю</summary><table>${b.h.map((v,i)=>`<tr class="${i===now.d?"now":""}"><td>${DN[i]}</td><td>${nice(v)}</td></tr>`).join("")}</table></details>
+      <a class="go" href="${map}" target="_blank" rel="noopener">Открыть на карте</a>
+    </article>`}).join("");
+}
+chips.addEventListener("click",e=>{const k=e.target.closest(".chip")?.dataset.k;if(!k)return;tag=k;try{localStorage.setItem("lb-tag",k)}catch(e){}drawChips();draw()});
+q.addEventListener("input",draw);
+drawChips();draw();
+setInterval(draw,60000);
+}
+</script>
+</body>
+</html>
