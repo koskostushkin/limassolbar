@@ -60,8 +60,8 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wra
 .note h3{font-size:16px;color:var(--ink);margin-bottom:8px}
 .note ul{padding-left:18px;margin:6px 0}
 .stage{position:relative}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
-#gl.on{opacity:1}#gl:active{cursor:grabbing}
+#gl3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
+#gl3d.on{opacity:1}#gl3d:active{cursor:grabbing}
 .stage.three #svgGlass{display:none}
 .hint{position:absolute;right:max(5vw,16px);bottom:10px;margin:0;font-size:13px;color:#f3e9dc;background:rgba(28,12,22,.6);padding:4px 10px;border-radius:999px;pointer-events:none}
 .c{transition:transform .25s ease,box-shadow .25s ease}
@@ -111,7 +111,7 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;text-wra
       <path d="M40 -40 L74 40" stroke="#34d1c2" stroke-width="5" stroke-linecap="round"/>
     </g>
   </svg>
-  <canvas id="gl" aria-label="3D-сцена: бокалы и бутылка. Потяните, чтобы повернуть. Нажмите на предмет." role="img"></canvas>
+  <canvas id="gl3d" aria-label="3D-сцена: бокалы и бутылка. Потяните, чтобы повернуть. Нажмите на предмет." role="img"></canvas>
   <p class="hint" id="hint" hidden>Потяните, чтобы повернуть · нажмите на бокал</p>
   </div>
 </header>
@@ -230,7 +230,7 @@ setInterval(draw,60000);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const stage=document.getElementById("stage"),cv=document.getElementById("gl"),hint=document.getElementById("hint");
+const stage=document.getElementById("stage"),cv=document.getElementById("gl3d"),hint=document.getElementById("hint");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ok=false;
 try{
